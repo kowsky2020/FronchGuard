@@ -1,0 +1,28 @@
+[Unit]
+Description=FronchGuard D26 isolated issuer for one approved player
+ConditionPathExists=/etc/fronchguard/player26.json
+
+[Service]
+User=fronch
+Type=exec
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/fg-issuer26/central_dispatch26.py --operator
+StandardInput=socket
+StandardOutput=null
+StandardError=journal
+UMask=0077
+RuntimeMaxSec=35
+LimitCORE=0
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindReadOnlyPaths=/home/fronchguard-example/account-12/v031f2e3b/pki-lab
+BindPaths=/home/fronchguard-example/account-10/authority/client
+InaccessiblePaths=/var/lib/fg-central
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=192.0.2.10/32
+CapabilityBoundingSet=

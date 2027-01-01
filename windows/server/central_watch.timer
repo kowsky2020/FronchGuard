@@ -1,0 +1,11 @@
+[Unit]
+Description=Check FronchGuard D12 public trust every six hours
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=6h
+RandomizedDelaySec=90
+Unit=fg-d12-watch.service
+
+[Install]
+WantedBy=timers.target

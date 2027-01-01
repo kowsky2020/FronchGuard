@@ -1,0 +1,35 @@
+[Unit]
+Description=FronchGuard Central D11 private panel
+After=fg-central.service tailscaled.service
+Wants=fg-central.service
+
+[Service]
+User=fgcentral
+Group=fgcentral
+WorkingDirectory=/usr/local/lib/fg-central
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/fg-central/central_web.py serve
+UMask=0077
+RuntimeDirectory=fg-panel
+RuntimeDirectoryMode=0750
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/lib/fg-central
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+SocketBindAllow=ipv4:tcp:27444
+SocketBindDeny=any
+CapabilityBoundingSet=
+Restart=on-failure
+RestartSec=3
+MemoryMax=256M
+TasksMax=20
+
+[Install]
+WantedBy=multi-user.target

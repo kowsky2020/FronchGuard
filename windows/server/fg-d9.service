@@ -1,0 +1,30 @@
+[Unit]
+Description=FronchGuard D9 private enrollment queue
+After=network.target
+
+[Service]
+Type=simple
+User=fgd9
+Group=fgd9
+StateDirectory=fg-d9
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/fg-d9/d9.py serve
+Restart=on-failure
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

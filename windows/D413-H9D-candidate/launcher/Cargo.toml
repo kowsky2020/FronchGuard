@@ -1,0 +1,50 @@
+[workspace]
+[package]
+name = "fg413-e3"
+version = "0.9.3"
+edition = "2024"
+
+default-run = "fg413-e3"
+
+[[bin]]
+name = "fg-compat23"
+path = "src/compat23.rs"
+required-features = ["compat23"]
+
+[[bin]]
+name = "fg413-e3"
+path = "src/main.rs"
+required-features = ["central-d25"]
+
+[features]
+central-d25 = ["open-d21","dep:fronchguard-discovery-h8"]
+compat23 = []
+lab-d22 = ["open-d21","lan-d19"]
+open-d21 = ["https-d17"]
+lan-d19 = ["https-d17"]
+auto-d17 = ["d16-tpm"]
+https-d17 = ["auto-d17"]
+rotate-lab = ["d16-tpm"]
+public-d15 = []
+network-d16 = ["public-d15"]
+d16-tpm = ["network-d16","windows-sys/Win32_Security_Cryptography"]
+
+[dependencies]
+fronchguard-discovery-h8 = { path = "../D413-H9D1-discovery", optional = true }
+image = { version='=0.25.10', default-features=false, features=['png'] }
+eframe = {version="=0.31.1",default-features=false,features=["glow","default_fonts"]}
+rcgen = { version="0.14.12", features=["zeroize"] }
+x509-parser = {version="0.18",features=["verify"]}
+ring = "0.17.14"
+rustls = {version="0.23", default-features=false, features=["std","ring"]}
+webpki-roots = "1"
+zeroize = "1"
+anyhow = "1"
+windows-sys = {version="0.61.2",features=["Win32_Foundation","Win32_Security_Authorization","Win32_Storage_FileSystem","Win32_UI_Shell","Win32_System_Com"]}
+[build-dependencies]
+ring = "0.17.14"
+
+[profile.release]
+opt-level=1
+strip=true
+

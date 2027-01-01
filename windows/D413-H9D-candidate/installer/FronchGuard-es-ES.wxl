@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="es-ES">
+  <String Id="WelcomeEulaDlgTitle" Value="{\FG_Title}Instalar FronchGuard" />
+  <String Id="WelcomeEulaDlgLicenseAcceptedCheckBox" Value="&amp;He leído la información de instalación" />
+  <String Id="WelcomeEulaDlgInstall" Value="&amp;Instalar" />
+  <String Id="WelcomeEulaDlgUpdate" Value="&amp;Actualizar" />
+  <String Id="WelcomeDlgTitle" Value="{\FG_Heading}Bienvenido a FronchGuard" />
+  <String Id="WelcomeDlgDescription" Value="{\FG_Body}Continuá para instalar FronchGuard en tu equipo." />
+  <String Id="WelcomeUpdateDlgDescriptionUpdate" Value="{\FG_Body}Continuá para actualizar FronchGuard." />
+  <String Id="PrepareDlgTitle" Value="{\FG_Heading}Preparando FronchGuard" />
+  <String Id="MaintenanceWelcomeDlgTitle" Value="{\FG_Heading}Administrar FronchGuard" />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="{\FG_Body}Elegí si querés reparar o desinstalar FronchGuard." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\FG_Title}Administrar la instalación" />
+  <String Id="MaintenanceTypeDlgDescription" Value="{\FG_Body}Elegí una opción." />
+  <String Id="MaintenanceTypeDlgRepairText" Value="{\FG_Body}Restaurá los archivos de esta instalación." />
+  <String Id="MaintenanceTypeDlgRemoveText" Value="{\FG_Body}Desinstalá FronchGuard de tu equipo." />
+  <String Id="MaintenanceTypeDlgChangeDisabledText" Value="{\FG_Body}Esta instalación no tiene componentes opcionales." />
+  <String Id="VerifyReadyDlgInstallTitle" Value="{\FG_Title}Todo listo para instalar" />
+  <String Id="VerifyReadyDlgInstallText" Value="{\FG_Body}Seleccioná Instalar para comenzar." />
+  <String Id="VerifyReadyDlgRepairTitle" Value="{\FG_Title}Reparar FronchGuard" />
+  <String Id="VerifyReadyDlgRepairText" Value="{\FG_Body}Seleccioná Reparar para restaurar la instalación." />
+  <String Id="VerifyReadyDlgRemoveTitle" Value="{\FG_Title}Quitar FronchGuard" />
+  <String Id="VerifyReadyDlgRemoveText" Value="{\FG_Body}Seleccioná Quitar para desinstalar FronchGuard." />
+  <String Id="VerifyReadyDlgUpdateTitle" Value="{\FG_Title}Actualizar FronchGuard" />
+  <String Id="VerifyReadyDlgUpdateText" Value="{\FG_Body}Seleccioná Actualizar para continuar." />
+  <String Id="ProgressDlgTitleInstalling" Value="{\FG_Title}Instalando FronchGuard" />
+  <String Id="ProgressDlgTextInstalling" Value="{\FG_Body}Preparando los archivos de instalación." />
+  <String Id="ProgressDlgTitleChanging" Value="{\FG_Title}Aplicando cambios" />
+  <String Id="ProgressDlgTextChanging" Value="{\FG_Body}Esperá mientras se aplican los cambios." />
+  <String Id="ProgressDlgTitleRepairing" Value="{\FG_Title}Reparando FronchGuard" />
+  <String Id="ProgressDlgTextRepairing" Value="{\FG_Body}Restaurando los archivos de instalación." />
+  <String Id="ProgressDlgTitleRemoving" Value="{\FG_Title}Quitando FronchGuard" />
+  <String Id="ProgressDlgTextRemoving" Value="{\FG_Body}Quitando los archivos de instalación." />
+  <String Id="ProgressDlgTitleUpdating" Value="{\FG_Title}Actualizando FronchGuard" />
+  <String Id="ProgressDlgTextUpdating" Value="{\FG_Body}Instalando la nueva versión de FronchGuard." />
+  <String Id="ExitDialogTitle" Value="{\FG_Heading}Operación completada" />
+  <String Id="ExitDialogDescription" Value="{\FG_Body}Seleccioná Finalizar para cerrar." />
+  <String Id="FatalErrorTitle" Value="{\FG_Heading}No se pudo completar" />
+  <String Id="FatalErrorDescription1" Value="Ocurrió un error. La operación no se completó. Revisá los detalles antes de volver a intentarlo." />
+  <String Id="FatalErrorDescription2" Value="Seleccioná Finalizar para cerrar." />
+  <String Id="UserExitTitle" Value="{\FG_Heading}Operación cancelada" />
+  <String Id="UserExitDescription1" Value="Se interrumpió el proceso. Podés volver a abrir el instalador cuando quieras." />
+  <String Id="UserExitDescription2" Value="Seleccioná Finalizar para cerrar." />
+</WixLocalization>

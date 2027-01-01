@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <!-- Standard offline initial installation. Do not rebuild the MSI inputs.
+       Independent package entries remain visible for later MSI upgrades. -->
+  <Bundle Name="FronchGuard - Instalador inicial"
+          Manufacturer="FronchGuard"
+          Version="0.9.4"
+          Id="FronchGuard.InitialSetup"
+          HelpUrl="https://play.fronchguard.net.ar/"
+          IconSourceFile="inputs/fg1.ico"
+          Compressed="yes"
+          DisableModify="yes">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication
+          Theme="rtfLicense"
+          LicenseFile="install-notice.rtf"
+          SuppressOptionsUI="yes"
+          SuppressRepair="yes"
+          ShowVersion="yes"/>
+    </BootstrapperApplication>
+    <Chain>
+      <MsiPackage Id="Updater" SourceFile="inputs/FronchGuard-Updater-0.1.0.msi"
+                  Compressed="yes" Vital="yes" Visible="yes"/>
+      <MsiPackage Id="Player" SourceFile="inputs/FronchGuard-Setup-0.9.4.msi"
+                  Compressed="yes" Vital="yes" Visible="yes"/>
+    </Chain>
+  </Bundle>
+</Wix>

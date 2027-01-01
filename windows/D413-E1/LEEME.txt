@@ -1,0 +1,33 @@
+D413-E1 — Preparación del paquete candidato sin firma
+
+Requisitos: proyecto FronchGuard de Windows, D413-C3 aplicado a D413-C-selector,
+Node.js, Cargo y dependencias Rust ya disponibles. Cerrar todas las vistas
+previas de FronchGuard antes de ejecutar. No necesita permisos de administrador.
+
+Desde la raíz de FronchGuard:
+  node .\D413-E1\prepare.cjs selftest
+  node .\D413-E1\prepare.cjs check
+  node .\D413-E1\prepare.cjs stage
+
+selftest: ejemplos inertes, verifica manifiesto canónico, Ed25519 y casos negativos.
+check: compara 65 archivos fuente del selector con los aprobados y verifica
+la firma, los hashes y la identidad de RC8. Solo lectura.
+stage: ejecuta todas las pruebas del selector, exige 0 fallos, compila release
+con la clave PUBLICA original, y prepara 3 archivos en una carpeta nueva.
+No modifica las fuentes, los ejecutables RC8, AppData ni Program Files.
+Los archivos de compilación se escriben en el target habitual de D413-C-selector.
+
+Resultado: D413-E1\unsigned\
+ FronchGuardGuiRecoveryLab.exe (selector D413-C3)
+ FronchGuardLauncherWorker.exe (worker RC8, byte por byte)
+ fg-release.tsv (manifiesto canónico sin firma)
+El nombre interno del selector se mantiene por compatibilidad del formato firmado.
+No contiene fg-release.sig, CA privada, certificado cliente ni datos de cuenta.
+No ejecutar el paquete, no reemplazar instalaciones, no firmar ni subir a producción
+hasta revisar los hashes reportados y preparar la siguiente etapa.
+Si un control falla, detenerse y compartir el resultado. No borrar una carpeta
+unsigned existente para reintentar sin revisar su contenido.
+
+Siguiente: E2 revisar firma del paquete, versión y ruta de Central vinculadas al
+nuevo manifiesto, y migración segura de perfiles existentes RC8. No sustituir la
+publicación RC8 hasta validar el paquete completo. Actualizador D412 continúa pausado.

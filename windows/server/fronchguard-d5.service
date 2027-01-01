@@ -1,0 +1,27 @@
+[Unit]
+Description=FronchGuard D5 LAN incident collector
+After=fronchguard-lab04.service
+
+[Service]
+User=fronch
+WorkingDirectory=/usr/local/lib/fronchguard-d5
+ExecStart=/usr/bin/python3 -E -s -B -u capture.py
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=fronchguard-d5
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+StateDirectory=fronchguard-d5
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=-/run/screen
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=96M
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Mi cuenta — FronchGuard</title>
+<link rel="icon" href="../assets/fg1.ico">
+<link rel="stylesheet" href="../style.css">
+<script defer src="players24.js"></script>
+</head>
+<body class="account">
+<header><div class="wrap bar account-bar">
+  <a href="../index.html" class="brand"><img src="../assets/fg1-blue.svg" alt=""><span>FRONCHGUARD</span></a>
+  <a href="../index.html" class="back-link">← Volver a la web</a>
+</div></header>
+<main class="account-wrap">
+  <div class="launcher">
+    <aside class="account-art">
+      <div class="account-art-text"><p>COUNTER-STRIKE 1.6</p><h2>Competí en igualdad.</h2></div>
+    </aside>
+    <section class="account-content" aria-label="Mi cuenta">
+      <div class="box" aria-labelledby="playerTitle">
+        <div class="account-status" id="profile">Mi cuenta</div>
+        <h1 id="playerTitle">Crear cuenta</h1>
+        <p id="playerIntro" class="account-intro">Usá un correo al que tengas acceso para verificar tu cuenta.</p>
+        <form id="playerForm" method="post" autocomplete="on">
+          <label for="playerName" id="nameLabel">Usuario</label>
+          <input id="playerName" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9][a-zA-Z0-9_]{2,23}" autocomplete="username" placeholder="Tu nombre de jugador">
+          <p class="field-hint" id="playerNameHint">De 3 a 24 caracteres: letras, números y guion bajo.</p>
+          <div id="playerMailRow"><label for="playerMail">Correo electrónico</label>
+          <input id="playerMail" type="email" required maxlength="254" autocomplete="email" placeholder="fg-example-4@example.invalid"></div>
+          <label for="playerPassword">Contraseña</label>
+          <input id="playerPassword" required type="password" minlength="15" maxlength="128" autocomplete="new-password" placeholder="Tu contraseña">
+          <p class="field-hint" id="playerPasswordHint">Entre 15 y 128 caracteres.</p>
+          <button class="btn primary" id="playerNext" disabled>Enviar código</button>
+        </form>
+        <form id="playerVerify" method="post" hidden>
+          <p class="verify-copy">Si los datos son correctos, recibirás un código por correo. Vence en 5 minutos. Si no lo encontrás, revisá el correo no deseado.</p>
+          <label for="playerCode">Código de acceso</label>
+          <input id="playerCode" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" placeholder="8 dígitos">
+          <button class="btn primary">Confirmar código</button>
+        </form>
+        <div id="playerProfile" hidden>
+          <div class="profile-card"><span class="profile-label">Identificador de jugador</span><p id="playerGid"></p></div>
+          <section id="playerBackup" class="backup-card" hidden>
+            <h2>Código de recuperación</h2>
+            <p>Guardá este código en un lugar seguro. Lo necesitás para recuperar tu cuenta. Se muestra una sola vez; no lo compartas.</p>
+            <input aria-label="Código de recuperación" id="playerSecret" readonly autocomplete="off">
+            <button class="btn secondary" id="playerSaved">Ya lo guardé</button>
+          </section>
+          <p>Tu correo está verificado. Descargá FronchGuard y abrilo antes de iniciar Counter-Strike.</p>
+          <a class="btn primary" href="../index.html#download">Ir a descargas</a>
+          <button class="text-button" id="playerLogout">Cerrar sesión</button>
+        </div>
+        <p id="playerNote" role="status" aria-live="polite"></p>
+        <div class="account-switch"><button class="text-button" id="playerSwitch">Ya tengo cuenta · Ingresar</button></div>
+        <noscript>Habilitá JavaScript para acceder al portal.</noscript>
+      </div>
+    </section>
+  </div>
+  <div class="account-footer"><span>FronchGuard</span><div><a href="../index.html#download">Descargas</a><a href="../index.html#docs">Soporte</a></div></div>
+</main>
+</body></html>

@@ -1,0 +1,39 @@
+[Unit]
+Description=FronchGuard Central D10 (isolated lab)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=fgcentral
+Group=fgcentral
+WorkingDirectory=/usr/local/lib/fg-central
+StateDirectory=fg-central
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/fg-central/central_api.py serve
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=192.0.2.10/32
+SocketBindDeny=any
+CapabilityBoundingSet=
+MemoryMax=192M
+TasksMax=12
+
+[Install]
+WantedBy=multi-user.target

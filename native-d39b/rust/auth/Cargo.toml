@@ -1,0 +1,14 @@
+[package]
+name = "fronchguard-auth"
+version = "0.1.2"
+edition = "2024"
+rust-version = "1.93"
+
+[dependencies]
+fronchguard-protocol.workspace = true
+rustls.workspace = true
+rustls-pemfile.workspace = true
+ring = "0.17"
+
+[lib]
+crate-type = ["rlib", "staticlib"]

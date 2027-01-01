@@ -1,0 +1,22 @@
+[Unit]
+Description=FronchGuard D12 signed release and certificate expiry checks
+After=network-online.target fronchguard-d6.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/fg-central/central_watch.py
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET
+IPAddressDeny=any
+IPAddressAllow=192.0.2.10/32
+TimeoutStartSec=45
+MemoryMax=128M

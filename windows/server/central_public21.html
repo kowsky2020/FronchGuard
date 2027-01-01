@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-AR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FronchGuard Central</title><link rel="stylesheet" href="/central/panel.css">
+<script defer src="/central/panel.js"></script></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 44" width="34" height="38" aria-hidden="true"><path fill="#54e3c0" d="M20 1 38 7v13q0 12-18 23Q2 32 2 20V7Z"/><path fill="#0c1720" d="M11 12h19l-3 5H16v4h9l-3 5h-6v6l-5-5Z"/></svg>FronchGuard <span>Central</span></div><div id="profile">Beta</div></header>
+<main>
+<section id="access">
+<div><small>WINDOWS · STEAM Y GOLDCLIENT</small><h1>FronchGuard para<br>Counter-Strike 1.6</h1>
+<p>Descargá el instalador sin iniciar sesión. Creá tu cuenta en FronchGuard y verificá tu correo. Tu cuenta sirve en todos los servidores públicos de la red.</p>
+<a class="install21" id="download21" href="/central/descargar/FronchGuard.exe" download="FronchGuard.exe">↓ Descargar FronchGuard</a>
+<p>Iniciá FronchGuard antes del juego. La aplicación comprueba la seguridad de Windows y vincula tu equipo. No cambia la configuración de Windows.</p>
+<div class="downloads">
+<details><summary>Ya tengo cuenta en la web</summary><p>En el instalador elegí Ingresar y usá tu usuario o correo y tu contraseña. Si tenés una cuenta anterior con llave de acceso, iniciá sesión en el panel anterior. En Resumen, elegí Vincular con el instalador y seguí las instrucciones de Vincular cuenta anterior.</p></details>
+<details><summary>Servidores · Linux i386</summary>
+<p>Pedí el paquete de Metamod al administrador de FronchGuard. La entrega es manual durante la beta.</p>
+<p>Necesitás una identidad propia para cada servidor. Compartí solo la solicitud pública de certificado.</p></details>
+</div></div>
+<div class="box"><h2 id="mode">Ingresar al panel</h2>
+<form id="signin"><label id="credential" for="key">Credencial de Central</label><input id="key" type="password" required autocomplete="current-password" maxlength="64" minlength="64" placeholder="64 caracteres">
+<div id="methods"><label for="factor">Confirmación</label>
+<select id="factor"><option value="email">Correo del administrador</option><option value="passkey">Llave de acceso</option><option value="backup">Código de recuperación</option></select></div>
+<details id="pairbox" hidden><summary>Primera vinculación del administrador</summary><label for="pair">Código temporal de la terminal</label><input id="pair" type="password" maxlength="64" autocomplete="off"></details>
+<div id="backupbox" hidden><label for="backup">Código de recuperación de un solo uso</label><input id="backup" type="password" maxlength="64" autocomplete="off"></div>
+<button class="primary">Enviar código por correo</button></form>
+<section id="verify" hidden><p>Revisá tu correo. Usá el código en esta ventana dentro de cinco minutos.</p>
+<form id="otpform"><label for="otp">Código de 8 dígitos</label><input id="otp" required type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8"><button class="primary">Confirmar ingreso</button></form>
+<button id="cancelmail">Volver</button></section>
+<button id="toggle">Tengo una invitación</button><p id="authmsg" role="alert"></p></div>
+</section>
+<section id="dashboard" hidden>
+<div class="heading"><div><small id="role"></small><h1 id="title">Resumen</h1></div><div class="actions"><span id="sync" role="status"></span><button id="refresh">Actualizar</button><button id="logout">Salir</button></div></div>
+<nav id="tabs" aria-label="Secciones"></nav><div id="message" role="status"></div><div id="view"></div>
+</section>
+</main><footer>FronchGuard · Central web <span>HTTPS · Llave de acceso</span></footer>
+<dialog id="dialog"><div class="heading"><h2 id="dlgTitle"></h2><button id="close" aria-label="Cerrar">Cerrar</button></div><section id="body"></section><p id="error" role="alert"></p></dialog>
+</body></html>

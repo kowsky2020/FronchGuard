@@ -1,0 +1,96 @@
+# Ejecutar en PowerShell normal x64. Copiar TODO el bloque.
+# SOLO COMPILA Y EXTRAE. No ejecuta ni instala ningun paquete.
+& {
+    $ErrorActionPreference = "Stop"
+    $root = "D:\FronchGuard-Work"
+    $dest = Join-Path $root "D413-H9E-bundle"
+    $source = Join-Path $root "D413-H9D-output"
+    $inputs = Join-Path $dest "inputs"
+    $output = Join-Path $dest "output"
+    if (![Environment]::Is64BitProcess) { throw "Usar PowerShell x64 normal" }
+    if ((Test-Path $inputs) -or (Test-Path $output)) { throw "Ya existen inputs/output: no se sobrescribiran" }
+
+    Write-Host "===== INVENTARIO H9E ====="
+    foreach ($line in Get-Content -LiteralPath "$dest\SHA256SUMS") {
+        if ($line -notmatch '^([a-f0-9]{64})  ([A-Za-z0-9_.-]+)$') { throw "Inventario invalido" }
+        $hash = $Matches[1]; $name = $Matches[2]
+        if ((Get-FileHash -LiteralPath (Join-Path $dest $name)).Hash.ToLowerInvariant() -ne $hash) {
+            throw "Archivo alterado: $name"
+        }
+    }
+
+    $pins = [ordered]@{
+        "FronchGuard-Updater-0.1.0.msi" = "40EF6AC113CB89E0D1B847E464B653FDF91E5F14F821856B6A0134FCC3496203"
+        "FronchGuard-Setup-0.9.4.msi" = "736B524C4E75EA697454D1B451F985FF1202252B46088AF1D7694014FD2E93BF"
+    }
+    foreach ($name in $pins.Keys) {
+        if ((Get-FileHash -LiteralPath (Join-Path $source $name)).Hash -ne $pins[$name]) { throw "MSI incorrecto: $name" }
+        Write-Host "MSI EXACT MATCH: $name"
+    }
+
+    $wix = (Get-Command wix.exe -ErrorAction SilentlyContinue).Source
+    if (!$wix) {
+        $wix = (Get-ChildItem "$root\D413-H4-candidate\.wix" -Recurse -File -Filter "wix.exe" |
+            Select-Object -First 1).FullName
+    }
+    if (!$wix) { throw "No se encontro WiX" }
+    $version = (& $wix --version | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0 -or $version -notmatch '^7\.0\.1(?:\+|$)') { throw "WiX 7.0.1 requerido; version: $version" }
+    Write-Host "WIX: $version"
+
+    New-Item -ItemType Directory -Path $inputs,$output | Out-Null
+    foreach ($name in $pins.Keys) {
+        Copy-Item -LiteralPath (Join-Path $source $name) -Destination $inputs
+    }
+    Copy-Item -LiteralPath "$root\D413-H8C-msi\assets\fg1.ico" -Destination "$inputs\fg1.ico"
+
+    Push-Location $dest
+    try {
+        Write-Host "===== EXTENSION WIxStdBA ====="
+        # Local project cache only. Reuse an existing exact-version extension
+        # or resolve the official versioned WiX extension from NuGet.
+        $extName = "WixToolset.BootstrapperApplications.wixext"
+        $ext = Get-ChildItem "$root\D413-H4-candidate\.wix","$dest\.wix" -Recurse -File -Filter "$extName.dll" -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -like "*\$extName\7.0.1\*" } | Select-Object -First 1
+        if (!$ext) {
+            & $wix extension add "$extName/7.0.1"
+            if ($LASTEXITCODE -ne 0) { throw "No se pudo obtener la extension oficial WiX" }
+            $ext = Get-ChildItem "$dest\.wix" -Recurse -File -Filter "$extName.dll" |
+                Where-Object { $_.FullName -like "*\$extName\7.0.1\*" } | Select-Object -First 1
+        }
+        if (!$ext) { throw "Extension exacta no encontrada" }
+        Write-Host "EXTENSION: $($ext.FullName)"
+        $bundle = Join-Path $output "FronchGuard-Setup-0.9.4.exe"
+
+        Write-Host "===== COMPILAR INSTALADOR UNIFICADO ====="
+        & $wix build -arch x64 -ext $ext.FullName FronchGuard-Bundle.wxs -o $bundle
+        if ($LASTEXITCODE -ne 0) { throw "Build bundle fallido" }
+
+        Write-Host "===== EXTRAER BUNDLE SIN EJECUTAR ====="
+        $review = Join-Path $dest "review"
+        New-Item -ItemType Directory -Path "$review\payloads","$review\ba" | Out-Null
+        & $wix burn extract $bundle -out "$review\payloads" -outba "$review\ba"
+        if ($LASTEXITCODE -ne 0) { throw "Extraccion fallida" }
+
+        $extracted = @(Get-ChildItem -LiteralPath "$review\payloads" -Recurse -File)
+        $digests = @($extracted | ForEach-Object { Get-FileHash -LiteralPath $_.FullName })
+        foreach ($name in $pins.Keys) {
+            $match = @($digests | Where-Object { $_.Hash -eq $pins[$name] })
+            if ($match.Count -ne 1) { throw "El MSI contenido no coincide: $name" }
+            if ((Get-FileHash -LiteralPath (Join-Path $inputs $name)).Hash -ne $pins[$name]) { throw "Input alterado: $name" }
+            if ((Get-FileHash -LiteralPath (Join-Path $source $name)).Hash -ne $pins[$name]) { throw "Original alterado: $name" }
+            Write-Host "EMBEDDED MSI EXACT MATCH: $name"
+        }
+        if ($extracted.Count -ne 2) {
+            $extracted | Select-Object FullName,Length | Format-Table -AutoSize
+            throw "Contenedor de paquetes inesperado; revisar antes de ejecutar"
+        }
+        Write-Host "===== AUTHENTICODE Y SHA256 ====="
+        Get-Item $bundle | Select-Object Name,Length
+        Get-FileHash -LiteralPath $bundle | Format-List
+        Get-AuthenticodeSignature -FilePath $bundle | Select-Object Status
+
+        Write-Host "D413-H9E BUNDLE BUILD AND EXACT PAYLOAD OK"
+        Write-Host "NO INSTALLATION OR PRODUCTION CHANGES"
+    } finally { Pop-Location }
+}

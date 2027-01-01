@@ -1,0 +1,32 @@
+<div>
+<section class="box" aria-labelledby="playerTitle">
+<small>JUGADORES</small>
+<h2 id="playerTitle">Crear cuenta</h2>
+<form id="playerForm" method="post" autocomplete="on">
+<label for="playerName" id="nameLabel">Usuario</label>
+<input id="playerName" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9][a-zA-Z0-9_]{2,23}" autocomplete="username" placeholder="3 a 24 letras, números o _">
+<div id="playerMailRow"><label for="playerMail">Correo electrónico</label>
+<input id="playerMail" type="email" required maxlength="254" autocomplete="email" placeholder="fg-example-5@example.invalid"></div>
+<label for="playerPassword">Contraseña</label>
+<input id="playerPassword" required type="password" minlength="15" maxlength="128" autocomplete="new-password" placeholder="Mínimo 15 caracteres">
+<button class="primary" id="playerNext" disabled>Enviar código por correo</button>
+</form>
+<form id="playerVerify" method="post" hidden>
+<p>Si los datos son válidos, recibirás un correo. Revisá también Spam. El código dura 5 minutos.</p>
+<label for="playerCode">Código de 8 dígitos</label>
+<input id="playerCode" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8">
+<button class="primary">Verificar correo</button>
+</form>
+<div id="playerProfile" hidden>
+<p id="playerGid"></p>
+<section id="playerBackup" hidden>
+<p>Guardá tu código de recuperación en un lugar seguro. Se muestra una sola vez.</p>
+<input aria-label="Código de recuperación" id="playerSecret" readonly autocomplete="off">
+<button id="playerSaved">Ya lo guardé</button>
+</section>
+<p>Tu correo está verificado. La descarga disponible comprueba Windows. El acceso al juego por Internet sigue en preparación.</p>
+<button id="playerLogout">Cerrar sesión de jugador</button>
+</div>
+<p id="playerNote" role="status" aria-live="polite"></p>
+<button id="playerSwitch">Ya tengo cuenta · Ingresar</button>
+</section>

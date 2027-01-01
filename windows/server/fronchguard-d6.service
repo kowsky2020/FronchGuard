@@ -1,0 +1,25 @@
+[Unit]
+Description=FronchGuard D6 HLDS LAN
+Wants=network-online.target fronchguard-lab04.service fronchguard-trust-delivery.service fronchguard-d5.service
+After=network-online.target fronchguard-lab04.service fronchguard-trust-delivery.service fronchguard-d5.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+User=fronch
+WorkingDirectory=/home/fronchguard-example/account-11
+UMask=0077
+ExecStartPre=/usr/bin/test -S /run/fronchguard-lab04/health.sock
+ExecStartPre=/usr/bin/sha256sum --strict --check /usr/local/lib/fronchguard-d6/lan.sha256
+ExecStartPre=/usr/bin/python3 -I -B /usr/local/lib/fronchguard-d6/lab04_preflight.py /home/fronchguard-example/account-11
+ExecStartPre=/bin/sh -ec 'test -z "$$(pgrep -x hlds_linux)"'
+ExecStart=/usr/bin/screen -D -m -S fg-d3-lab ./hlds_run -game cstrike -console -norestart -insecure -nomaster -pingboost 3 -ip 192.0.2.10 -port 27018 +maxplayers 10 +map de_dust2 +sv_lan 1 +exec rates_fronchguard.cfg
+ExecStop=-/usr/bin/screen -S fg-d3-lab -p 0 -X stuff "quit\n"
+ExecStop=-/bin/sleep 3
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

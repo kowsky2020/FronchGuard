@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+ <Package Name="FronchGuard Updater" Manufacturer="FronchGuard" Version="0.1.0"
+     ProductCode="98803825-54FA-4BCD-AB1D-D4EB66CB530B"
+     UpgradeCode="C2DAB311-B04B-4F25-82C6-0007A0215681" Scope="perMachine">
+   <MediaTemplate EmbedCab="yes" />
+   <Property Id="FG_UPDATER_EXISTING_DIR" Secure="yes">
+     <DirectorySearch Id="ExistingUpdaterDir" Path="[ProgramFiles64Folder]FronchGuard-Updater" Depth="0" />
+   </Property>
+   <Launch Condition="Installed OR NOT FG_UPDATER_EXISTING_DIR"
+           Message="Existe una carpeta no gestionada por este instalador." />
+   <StandardDirectory Id="ProgramFiles64Folder">
+     <Directory Id="FGUpdaterDir" Name="FronchGuard-Updater">
+       <Component Id="FGUpdaterComponent" Guid="F6F0935D-95E7-4249-BC61-5841B9726ADE" Bitness="always64">
+         <File Id="FGUpdaterFile" Name="FronchGuard-Updater.exe" Source="candidate-review/FronchGuard-Updater.exe" KeyPath="yes"/>
+       </Component>
+     </Directory>
+   </StandardDirectory>
+   <Feature Id="FGUpdater" Title="FronchGuard Updater" Level="1"><ComponentRef Id="FGUpdaterComponent"/></Feature>
+ </Package>
+</Wix>

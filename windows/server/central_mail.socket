@@ -1,0 +1,11 @@
+[Unit]
+Description=FronchGuard local login mail socket
+[Socket]
+ListenStream=/run/fg-mail.sock
+SocketMode=0660
+SocketGroup=fgcentral
+Accept=yes
+MaxConnections=3
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

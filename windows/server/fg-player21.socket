@@ -1,0 +1,13 @@
+[Unit]
+Description=FronchGuard D21 player verification channel
+
+[Socket]
+ListenStream=/run/fg-player21.sock
+SocketMode=0660
+SocketGroup=fgcentral
+Accept=yes
+MaxConnections=3
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

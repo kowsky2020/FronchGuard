@@ -1,0 +1,37 @@
+[package]
+name = "fronchguard-client"
+version = "0.2.3"
+edition = "2024"
+rust-version = "1.93"
+
+[dependencies]
+fronchguard-protocol.workspace = true
+rustls.workspace = true
+rustls-pemfile.workspace = true
+ring = "=0.17.14"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_SystemInformation", "Win32_Security_Cryptography", "Win32_Security_Cryptography_Catalog", "Win32_Security_Cryptography_Sip", "Win32_Security_WinTrust", "Win32_System_Registry", "Win32_System_WindowsProgramming", "Win32_System_TpmBaseServices", "Wdk_System_SystemInformation", "Wdk_System_SystemServices", "Win32_System_Memory", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_Debug", "Win32_System_LibraryLoader", "Win32_System_SystemServices"] }
+
+eframe = { version = "=0.31.1", default-features = false, features = ["default_fonts", "glow"], optional = true }
+
+[features]
+d3 = []
+d16-tpm = ["d3"]
+central-d17 = ["gui", "d3"]
+central-d25 = ["central-d17"]
+gui = ["dep:eframe"]
+a4-local = []
+
+[[bin]]
+name = "fronchguard-gui"
+path = "src/bin/gui.rs"
+required-features = ["gui"]
+
+[[bin]]
+name = "fronchguard-integrity"
+path = "src/bin/integrity_profile.rs"
+
+[[bin]]
+name = "fronchguard-resources"
+path = "src/bin/resources_profile.rs"

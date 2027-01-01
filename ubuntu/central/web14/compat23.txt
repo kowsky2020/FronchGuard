@@ -1,0 +1,6 @@
+FG-COMPAT-23
+fg-beta.example.invalid:8443
+FronchGuard-Compatibilidad.exe
+7276032
+c838399cfeef14d5c4adc35e3e2452eb38e40e04cc40f042ab043e1557d03b3d
+1799712000

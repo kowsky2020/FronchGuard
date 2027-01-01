@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+>
+  <!-- D413-H8A: private review candidate. Not approved for publication. -->
+  <Package Name="FronchGuard"
+           Manufacturer="FronchGuard"
+           Version="0.9.4"
+           ProductCode="6E27D4CE-F470-40C7-B104-827E0ED3D99E"
+           UpgradeCode="8AD766B1-AD5E-41FD-9EEB-412B7835BDCC"
+           Scope="perMachine">
+    <MajorUpgrade IgnoreLanguage="yes" Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="Ya está instalada una versión más reciente de FronchGuard." />
+    <MediaTemplate EmbedCab="yes" />
+    <!-- Never take ownership of an NSIS or Inno Setup installation. -->
+    <Property Id="FG_OLD_NSIS64" Secure="yes">
+      <RegistrySearch Id="OldNsis64" Root="HKLM" Bitness="always64"
+                      Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\FronchGuard"
+                      Name="UninstallString" Type="raw" />
+    </Property>
+    <Property Id="FG_OLD_NSIS32" Secure="yes">
+      <RegistrySearch Id="OldNsis32" Root="HKLM" Bitness="always32"
+                      Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\FronchGuard"
+                      Name="UninstallString" Type="raw" />
+    </Property>
+    <Property Id="FG_OLD_INNO64" Secure="yes">
+      <RegistrySearch Id="OldInno64" Root="HKLM" Bitness="always64"
+                      Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{7D7F4100-BA91-4E39-90E8-76D8C4090001}_is1"
+                      Name="UninstallString" Type="raw" />
+    </Property>
+    <Property Id="FG_OLD_INNO32" Secure="yes">
+      <RegistrySearch Id="OldInno32" Root="HKLM" Bitness="always32"
+                      Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{7D7F4100-BA91-4E39-90E8-76D8C4090001}_is1"
+                      Name="UninstallString" Type="raw" />
+    </Property>
+    <Property Id="FG_EXISTING_DIR" Secure="yes">
+      <DirectorySearch Id="ExistingProductDir" Path="[ProgramFiles64Folder]FronchGuard" Depth="0" />
+    </Property>
+    <Property Id="FG_LEGACY_STAGE" Secure="yes">
+      <DirectorySearch Id="ExistingStageDir" Path="[ProgramFiles64Folder]FronchGuard.stage" Depth="0" />
+    </Property>
+    <Launch Condition="Installed OR (NOT FG_OLD_NSIS64 AND NOT FG_OLD_NSIS32 AND NOT FG_OLD_INNO64 AND NOT FG_OLD_INNO32 AND NOT FG_LEGACY_STAGE)"
+            Message="Se encontró una instalación anterior de FronchGuard o una instalación pendiente. Desinstalá la versión anterior desde Aplicaciones instaladas de Windows antes de continuar. Tu perfil local se conserva." />
+    <Launch Condition="Installed OR WIX_UPGRADE_DETECTED OR NOT FG_EXISTING_DIR"
+            Message="Ya existe la carpeta de instalación de FronchGuard. No se va a sobrescribir una instalación que no esté administrada por Windows Installer." />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="FGInstallDir" Name="FronchGuard">
+        <Component Id="FGLauncherComponent" Guid="FF9A4746-4082-4FA6-9384-D6A77F5BCBFA" Bitness="always64">
+          <!-- One self-contained launcher for private review.
+               No previous setup executable is a package input. -->
+          <File Id="FGLauncherFile" Name="FronchGuard.exe" Source="candidate-review/FronchGuard.exe" KeyPath="yes">
+            <Shortcut Id="FGStartShortcut" Directory="FGProgramMenu"
+                      Name="FronchGuard" Description="Abrir FronchGuard"
+                      Advertise="yes" WorkingDirectory="FGInstallDir"
+                      Icon="FronchGuardIcon.ico" />
+            <Shortcut Id="FGDesktopShortcut" Directory="DesktopFolder"
+                      Name="FronchGuard" Description="Abrir FronchGuard"
+                      Advertise="yes" WorkingDirectory="FGInstallDir"
+                      Icon="FronchGuardIcon.ico" />
+          </File>
+          <RemoveFolder Id="FGRemoveMenu" Directory="FGProgramMenu" On="uninstall" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="FGProgramMenu" Name="FronchGuard" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+    <Feature Id="FronchGuardClient" Title="FronchGuard" Level="1">
+      <ComponentRef Id="FGLauncherComponent" />
+    </Feature>
+    <Icon Id="FronchGuardIcon.ico" SourceFile="assets/fg1.ico" />
+    <Property Id="ARPPRODUCTICON" Value="FronchGuardIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://play.fronchguard.net.ar/" />
+    <Property Id="ARPHELPLINK" Value="https://play.fronchguard.net.ar/" />
+  </Package>
+</Wix>

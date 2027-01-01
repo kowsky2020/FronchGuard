@@ -1,0 +1,10 @@
+[workspace]
+
+[package]
+name = "fronchguard-update412"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ring = "=0.17.14"

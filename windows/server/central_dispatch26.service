@@ -1,0 +1,28 @@
+[Unit]
+Description=FronchGuard D26 scoped certificate queue
+Requires=central_client26.socket
+After=central_client26.socket fg-panel.service
+ConditionPathExists=/etc/fronchguard/player26.json
+
+[Service]
+User=fgcentral
+Group=fgcentral
+Type=exec
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/fg-issuer26/central_dispatch26.py
+Restart=on-failure
+RestartSec=15
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/fg-central
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

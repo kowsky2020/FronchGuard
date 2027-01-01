@@ -1,0 +1,34 @@
+# Development build checks
+
+These commands are for a separate review copy on Windows with the appropriate
+Rust/MSVC toolchain and existing trusted Cargo cache. The original A12 review
+used offline locked builds. No reproducible clean-room or distributable
+release build is claimed. Do not execute the compiled applications against
+production or install them from this review tree.
+
+From the root (PowerShell):
+
+```powershell
+cargo build --locked --offline --manifest-path windows/Cargo.toml --release --package fronchguard-protocol
+cargo build --locked --offline --manifest-path windows/Cargo.toml --release --package fronchguard-client --bins
+cargo test --locked --offline --manifest-path windows/D413-H9D2-discovery/core/Cargo.toml --lib
+cargo test --locked --offline --manifest-path windows/D413-H9D2-discovery/Cargo.toml --lib
+cargo build --locked --offline --manifest-path windows/D413-H9D2-discovery/Cargo.toml --release --lib
+cargo build --locked --offline --manifest-path windows/D413-H9D1-updater/Cargo.toml --release
+```
+
+Selector/Worker A12 also compiled from windows/D413-C-selector with
+central-d25,d16-tpm and the public release key pinned in client/build.rs.
+The A12 GUI used a newly generated neutral test icon, not the later confirmed
+artwork. The artwork has been verified by hash, not rebuilt in A12.
+
+The 0.9.4 launcher requires the exact historical signed D8, RC8 and E2
+payloads, plus Windows resource compiler inputs. Do not disable the release
+hash or signature checks. The complete native plugin requires authorized SDK
+and template-derived integration sources. Neither component is currently a
+source-only build from this repository.
+
+Central/portal passed static syntax checks only; placeholder values do not
+constitute a runnable deployment configuration. Linux native build, authorized
+SDK setup and independent development configuration are separate work.
+MSI, bundle signing, and production deployment are outside this review.

@@ -1,0 +1,23 @@
+[Unit]
+Description=FronchGuard D21 player verification delivery
+
+[Service]
+DynamicUser=yes
+LoadCredential=player-smtp:/etc/fg-player21/player-smtp
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/fg-player21/central_delivery16.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RuntimeMaxSec=20
+LimitCORE=0
+MemoryMax=96M

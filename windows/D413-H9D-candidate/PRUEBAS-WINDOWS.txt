@@ -1,0 +1,156 @@
+# Copiar TODO el bloque a PowerShell x64 NORMAL. No instala nada.
+& {
+    $ErrorActionPreference = "Stop"
+    $root = "D:\FronchGuard-Work"
+    $src = Join-Path $root "D413-H9D-candidate"
+    $out = Join-Path $root "D413-H9D-output"
+    $helper = Join-Path $root "D413-H9D1-updater"
+    $player = "$env:ProgramFiles\FronchGuard\FronchGuard.exe"
+    $old = "3B0461FE36346BDC53E1E41014903B7221782C0D337FBC7B5D12C7B6BFB38CBE"
+    if (![Environment]::Is64BitProcess) { throw "PowerShell x64 requerido" }
+    if ((Get-FileHash -LiteralPath $player).Hash -ne $old) { throw "H8C instalado no coincide" }
+    Write-Host "===== INVENTARIO H9D ====="
+    foreach ($line in Get-Content -LiteralPath "$src\SHA256SUMS") {
+        if ($line -notmatch '^([a-f0-9]{64})  ([A-Za-z0-9_./-]+)$') { throw "Inventario invalido" }
+        $hash = $Matches[1]; $rel = $Matches[2]
+        if ($rel.StartsWith("/") -or $rel.Split("/") -contains "..") { throw "Ruta invalida" }
+        if ((Get-FileHash -LiteralPath (Join-Path $src $rel)).Hash.ToLowerInvariant() -ne $hash) { throw "Alterado: $rel" }
+    }
+    foreach ($p in @($out,$helper,"$root\D413-H9D1-launcher","$root\D413-H9D1-discovery","$root\D413-H9D2-launcher","$root\D413-H9D2-discovery")) {
+        if (Test-Path -LiteralPath $p) { throw "Ya existe $p; no se sobrescribira" }
+    }
+    $env:FG_D9_PAYLOAD = (Resolve-Path "$root\D8-test\payload").Path
+    $rc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\rc.exe" |
+        Sort-Object FullName -Descending | Select-Object -First 1
+    if (!$rc) { throw "Falta Windows SDK rc.exe" }
+    $env:FG409_RC = $rc.FullName
+    $wix = (Get-Command wix.exe -ErrorAction SilentlyContinue).Source
+    if (!$wix) { $wix = (Get-ChildItem "$root\D413-H4-candidate\.wix" -Recurse -File -Filter "wix.exe" | Select-Object -First 1).FullName }
+    if (!$wix) { throw "No se encontro WiX" }
+    $ext = "$root\D413-H4-candidate\.wix\extensions\WixToolset.UI.wixext\7.0.1\wixext7\WixToolset.UI.wixext.dll"
+    if (!(Test-Path -LiteralPath $ext)) { throw "Falta extension WiX UI 7.0.1" }
+    foreach ($assets in @("$root\D413-H8C-launcher\assets","$root\D413-H8C-msi\assets")) {
+        if (!(Test-Path -LiteralPath $assets -PathType Container)) { throw "Falta $assets" }
+    }
+    function Check-Code($label) { if ($LASTEXITCODE -ne 0) { throw "Fallo: $label ($LASTEXITCODE)" } }
+    function Exact-Msi($msi,$exe,$version,$product,$upgrade,$component,$name,$strict) {
+        & $wix msi validate $msi
+        Check-Code "validacion MSI"
+        $review = Join-Path $out ("review-" + [guid]::NewGuid().ToString("N"))
+        New-Item -ItemType Directory -Path "$review\extracted" | Out-Null
+        & $wix msi decompile $msi -x "$review\extracted" -o "$review\decompiled.wxs"
+        Check-Code "extraccion MSI"
+        $h = (Get-FileHash -LiteralPath $exe).Hash
+        $matches = @(Get-ChildItem "$review\extracted" -Recurse -File |
+            ForEach-Object { Get-FileHash -LiteralPath $_.FullName } | Where-Object { $_.Hash -eq $h })
+        if ($matches.Count -ne 1) { throw "Payload MSI no coincide: $msi" }
+        [xml]$xml = Get-Content -LiteralPath "$review\decompiled.wxs" -Raw
+        $pkg = $xml.SelectSingleNode("//*[local-name()='Package']")
+        $comps = $xml.SelectNodes("//*[local-name()='Component']")
+        $files = $xml.SelectNodes("//*[local-name()='File']")
+        if (!$pkg -or $pkg.GetAttribute("ProductCode").Trim([char[]]"{}") -ne $product -or
+            $pkg.GetAttribute("UpgradeCode").Trim([char[]]"{}") -ne $upgrade -or
+            $pkg.GetAttribute("Version") -ne $version -or $pkg.GetAttribute("Name") -ne $name -or
+            $comps.Count -ne 1 -or $comps.Item(0).GetAttribute("Guid").Trim([char[]]"{}") -ne $component -or $files.Count -ne 1) {
+            throw "Identidad MSI inesperada"
+        }
+        if ($strict -and $xml.SelectNodes("//*[local-name()='CustomAction' or local-name()='ServiceInstall' or local-name()='Environment']").Count -ne 0) {
+            throw "Acciones inesperadas en MSI"
+        }
+        Write-Host "MSI $version IDENTITY AND PAYLOAD OK: $name"
+    }
+    New-Item -ItemType Directory -Path $out | Out-Null
+    Copy-Item -LiteralPath "$src\updater" -Destination $helper -Recurse
+    Write-Host "===== COMPILAR AUXILIAR H9D ====="
+    cargo test --offline --locked --manifest-path "$helper\Cargo.toml" --target-dir "$helper\target"
+    Check-Code "tests updater"
+    cargo build --offline --locked --release --manifest-path "$helper\Cargo.toml" --target-dir "$helper\target"
+    Check-Code "build updater"
+    $helperExe = "$out\FronchGuard-Updater.exe"
+    Copy-Item "$helper\target\release\fronchguard-updater-h9d.exe" $helperExe
+    & $helperExe --audit
+    Check-Code "audit updater"
+    $helperHash = (Get-FileHash -LiteralPath $helperExe).Hash.ToLowerInvariant()
+    $buildDir = "$out\helper-build"
+    New-Item -ItemType Directory -Path "$buildDir\candidate-review" | Out-Null
+    Copy-Item $helperExe "$buildDir\candidate-review\FronchGuard-Updater.exe"
+    Copy-Item "$src\installer\FronchGuard-Updater.wxs" $buildDir
+    $helperMsi = "$out\FronchGuard-Updater-0.1.0.msi"
+    Push-Location $buildDir
+    try {
+        & $wix build -arch x64 FronchGuard-Updater.wxs -o $helperMsi
+        Check-Code "MSI updater"
+        Exact-Msi $helperMsi $helperExe "0.1.0" "98803825-54FA-4BCD-AB1D-D4EB66CB530B" "C2DAB311-B04B-4F25-82C6-0007A0215681" "F6F0935D-95E7-4249-BC61-5841B9726ADE" "FronchGuard Updater" $true
+    } finally { Pop-Location }
+    $utf8 = [System.Text.UTF8Encoding]::new($false)
+    function Write-ExactReplacement($path,$before,$after) {
+        $s = [IO.File]::ReadAllText($path)
+        if ([regex]::Matches($s,[regex]::Escape($before)).Count -ne 1) { throw "Texto inesperado: $path" }
+        [IO.File]::WriteAllText($path,$s.Replace($before,$after),$utf8)
+    }
+
+    foreach ($i in @(1,2)) {
+        $patch = $i + 2
+        $version = "0.9.$patch"
+        $launcher = "$root\D413-H9D$i-launcher"
+        $discovery = "$root\D413-H9D$i-discovery"
+        Copy-Item -LiteralPath "$src\launcher" -Destination $launcher -Recurse
+        Copy-Item -LiteralPath "$src\discovery" -Destination $discovery -Recurse
+        Copy-Item -LiteralPath "$root\D413-H8C-launcher\assets" -Destination "$launcher\assets" -Recurse
+        [IO.File]::WriteAllText("$launcher\helper-sha.txt",$helperHash,$utf8)
+        if ($i -eq 2) {
+            Write-ExactReplacement "$launcher\Cargo.toml" 'version = "0.9.3"' 'version = "0.9.4"'
+            Write-ExactReplacement "$launcher\Cargo.toml" '../D413-H9D1-discovery' '../D413-H9D2-discovery'
+            Write-ExactReplacement "$launcher\Cargo.lock" ('name = "fg413-e3"' + "`n" + 'version = "0.9.3"') ('name = "fg413-e3"' + "`n" + 'version = "0.9.4"')
+            Write-ExactReplacement "$discovery\src\lib.rs" 'pub const SEQUENCE: u64 = 12;' 'pub const SEQUENCE: u64 = 13;'
+        }
+        Write-Host "===== TESTS Y BUILD LAUNCHER $version ====="
+        cargo test --offline --locked --manifest-path "$discovery\Cargo.toml" --target-dir "$discovery\target"
+        Check-Code "tests discovery"
+        Push-Location $launcher
+        try {
+            cargo test --offline --locked --features central-d25 --bin fg413-e3
+            Check-Code "tests launcher"
+            cargo build --release --offline --locked --features central-d25 --bin fg413-e3
+            Check-Code "build launcher"
+        } finally { Pop-Location }
+        $exe = "$out\FronchGuard-$version.exe"
+        Copy-Item "$launcher\target\release\fg413-e3.exe" $exe
+        $buildDir = "$out\msi-$version"
+        New-Item -ItemType Directory -Path "$buildDir\candidate-review" | Out-Null
+        Copy-Item $exe "$buildDir\candidate-review\FronchGuard.exe"
+        Copy-Item "$root\D413-H8C-msi\assets" "$buildDir\assets" -Recurse
+        Copy-Item "$src\installer\install-notice.rtf" $buildDir
+        Copy-Item "$src\installer\FronchGuard-es-ES.wxl" $buildDir
+        $msi = "$out\FronchGuard-Setup-$version.msi"
+        if ($i -eq 1) {
+            $wxs = "FronchGuard-Candidate.wxs"
+            $product = "FC248FA7-3A95-4B3D-A952-AE9339C63BB6"
+        } else {
+            $wxs = "FronchGuard-Update.wxs"
+            $product = "6E27D4CE-F470-40C7-B104-827E0ED3D99E"
+        }
+        Copy-Item "$src\installer\$wxs" $buildDir
+        Push-Location $buildDir
+        try {
+            if ($i -eq 1) {
+                & $wix build -arch x64 -ext $ext -loc FronchGuard-es-ES.wxl -culture es-ES $wxs -o $msi
+            } else {
+                & $wix build -arch x64 $wxs -o $msi
+            }
+            Check-Code "MSI $version"
+            Exact-Msi $msi $exe $version $product "8AD766B1-AD5E-41FD-9EEB-412B7835BDCC" "FF9A4746-4082-4FA6-9384-D6A77F5BCBFA" "FronchGuard" ($i -eq 2)
+        } finally { Pop-Location }
+    }
+    if ((Get-FileHash -LiteralPath $helperExe).Hash.ToLowerInvariant() -ne $helperHash) { throw "Auxiliar alterado" }
+    if ((Get-FileHash -LiteralPath $player).Hash -ne $old) { throw "H8C instalado cambio" }
+    Write-Host "===== INVENTARIO DE BINARIOS ====="
+    Get-ChildItem $out -File | Where-Object { $_.Extension -in @(".msi",".exe") } |
+        ForEach-Object {
+            $_ | Select-Object Name,Length
+            Get-FileHash -LiteralPath $_.FullName | Format-List
+            Get-AuthenticodeSignature -FilePath $_.FullName | Select-Object Status
+        }
+    Write-Host "D413-H9D CANDIDATE BUILD OK"
+    Write-Host "NO INSTALLATION OR PRODUCTION CHANGES"
+}

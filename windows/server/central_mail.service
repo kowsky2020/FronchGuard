@@ -1,0 +1,22 @@
+[Unit]
+Description=FronchGuard login mail delivery
+[Service]
+DynamicUser=yes
+LoadCredential=gmail:/etc/fg-mail/account.json
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/fg-central/web14/central_mail.py send
+StandardInput=socket
+StandardOutput=socket
+StandardError=null
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RuntimeMaxSec=25
+LimitCORE=0
+MemoryMax=96M

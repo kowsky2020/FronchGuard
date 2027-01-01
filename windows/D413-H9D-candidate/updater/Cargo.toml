@@ -1,0 +1,15 @@
+[workspace]
+exclude = ["core"]
+
+[package]
+name = "fronchguard-updater-h9d"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+fronchguard-update412 = { path = "core" }
+rustls = { version = "0.23", default-features = false, features = ["std", "ring"] }
+webpki-roots = "1"
+ring = "0.17.14"

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es-AR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FronchGuard Central</title><link rel="stylesheet" href="/central/panel.css">
+<script defer src="/central/panel.js"></script></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 44" width="34" height="38" aria-hidden="true"><path fill="#54e3c0" d="M20 1 38 7v13q0 12-18 23Q2 32 2 20V7Z"/><path fill="#0c1720" d="M11 12h19l-3 5H16v4h9l-3 5h-6v6l-5-5Z"/></svg>FronchGuard <span>Central</span></div><div id="profile">Beta privada</div></header>
+<main>
+<section id="access">
+<div><small>ESPACIO PRIVADO · D11</small><h1>Tu cuenta de<br>FronchGuard</h1><p>Usá la red privada de la beta y tu propia cuenta de Tailscale. Cada equipo genera su identidad localmente.</p></div>
+<div class="box"><h2 id="mode">Iniciar sesión</h2>
+<form id="signin"><label id="credential" for="key">Credencial de Central</label><input id="key" type="password" required autocomplete="current-password" maxlength="64" minlength="64" placeholder="64 caracteres"><button class="primary">Ingresar</button></form>
+<button id="toggle">Tengo una invitación</button><p id="authmsg" role="alert"></p></div>
+</section>
+<section id="dashboard" hidden>
+<div class="heading"><div><small id="role"></small><h1 id="title">Resumen</h1></div><div class="actions"><span id="sync" role="status"></span><button id="refresh">Actualizar</button><button id="logout">Salir</button></div></div>
+<nav id="tabs" aria-label="Secciones"></nav><div id="message" role="status"></div><div id="view"></div>
+</section>
+</main><footer>FronchGuard · Entorno de laboratorio <span>Auth v9 · Acceso por VPN</span></footer>
+<dialog id="dialog"><div class="heading"><h2 id="dlgTitle"></h2><button id="close" aria-label="Cerrar">Cerrar</button></div><section id="body"></section><p id="error" role="alert"></p></dialog>
+</body></html>

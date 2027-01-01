@@ -77,3 +77,13 @@ expected. The production plugin was not changed. These results do not
 establish compatibility with every server, a real authenticated player
 session, or independently audited detection efficacy. A live isolated
 integration test and a clean public-source build remain pending.
+
+## A19C follow-up: real engine smoke test
+
+After A17, the operator completed a real ReHLDS test in a private network
+and filesystem environment: native Auth started, the map activated,
+three distinct frame health markers were observed, native enforcement
+reported running, and Auth shut down normally. The production module
+remained unchanged. The remaining real-player admission/authorization
+test and reproducibility limits still apply; see
+[the A19 report](../../docs/D414-A19-runtime-validation.md).

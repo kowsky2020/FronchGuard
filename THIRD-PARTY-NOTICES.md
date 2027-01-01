@@ -1,3 +1,13 @@
+## Public source preview scope (D414-A21)
+
+The project-owned code is offered under GPL v3; the standard license text
+is available as LICENSE. Existing third-party notices and restrictions
+remain in force. The earlier review text below is retained as historical
+context: the public preview excludes the withheld SDK and historical
+template-derived files. This is not a claim of complete corresponding
+source for the current distributed binaries or legal clearance for
+external material.
+
 # License scope and external dependencies
 
 The project owner chose GNU GPL version 3 (GPL-3.0-only) for original

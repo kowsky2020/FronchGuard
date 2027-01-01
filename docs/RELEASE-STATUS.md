@@ -1,38 +1,43 @@
-# Source review status D414
+# Development and release status / Estado del desarrollo
 
-- 956 recovered source/resource files verified against historical inventories.
-- 673 source/resource files included: 545 unchanged, 117 sanitized for
-  disclosure, 11 operator-confirmed graphics.
-- 283 files excluded (275 SDK, 8 template-derived integration).
-- A12: 8/8 local build/test tasks passed, 21/21 unit tests passed, 256 static
-  syntax checks passed, no reported errors. Build tested the earlier
-  662-file tree plus a disposable neutral GUI icon.
-- No bit-identical match to the public signed 0.9.4 binary is established.
-- No independent audit, end-to-end authorization or anti-cheat effectiveness
-  test has been performed for this source disclosure tree.
-- A13 verified a private local Git index.
-- A14 performed additional disclosure substitutions in 43 source files.
-  A12 builds precede these changes; they do not validate this revision.
-  Explicit reviewed public resolver/test IP fixtures remain.
-  A14 creates the first local commit; no remote or public release.
+This is the initial public development-source preview, prepared 2027-01-01.
+The earlier private-review labels in historical source and reports describe
+their original context. Publication of this source preview does not
+authorize deployment of any historical or candidate binary.
 
-Do not publish as the complete corresponding source for 0.9.4. Continue the
-upstream license and native integration work, clean development configuration,
-credential and data review, and source-only build validation. Keep the private
-original inventories and logs outside Git.
+## Observed test results
 
-## D414-A16 / A17 / A18
+- D414-A12: 8/8 planned build/test tasks completed with existing local
+  toolchain/dependency cache; 21 unit tests and 256 static checks were
+  recorded in the review. These precede the later disclosure substitutions
+  and are not a clean source-only build proof.
+- D414-A14/A18: the reviewed source snapshot and exact A16/A17 candidate
+  source/test changes were committed. External SDK inputs excluded.
+- D414-A16/A17: isolated i386 link and actual DSO ABI checks, synthetic
+  native hooks and expected rejection of incomplete startup.
+- D414-A19C: real ReHLDS startup, map activation, three distinct frame
+  markers, native enforcement status and normal Auth shutdown. Exit 0.
+  Production module and service states unchanged.
 
-Operator-reported private Ubuntu results:
-- A16: configure and native Linux i386 link exited 0.
-- A17: 305 source/dependency pins verified; compile-gate, compile-abi,
-  gate and abi exited 0. The intentional missing-interface startup
-  test exited 1, as expected. Actual candidate DSO ABI and synthetic
-  hook paths were exercised, not a real game or successful Auth startup.
-- A18 adds exactly the reviewed native candidate and C++ test sources
-  with documentation; it does not add dependencies, binaries or private
-  operational recipes.
+See [A19 runtime validation](D414-A19-runtime-validation.md).
+These are operator-reported development results, not independent audit
+results.
 
-The production module remains unchanged. No clean source-only build,
-successful real-game authorization or new signed release is established
-by this commit. Public visibility and deployment are separate decisions.
+## Not established
+
+- Positive and negative player admission, live revocation and session
+  closure with the A16 bridge on an authorized real test server.
+- A clean rebuild from the sanitized tree and exact corresponding source
+  for the already distributed Windows 0.9.4 artifacts.
+- Completed Authenticode code signing, independent security audits or
+  measured detection coverage across cheats and operating environments.
+- General release of the multiservidor backend or community server kit.
+
+The existing production version is separate from A16. No production
+update is included in this documentation-only preparation.
+
+## Next
+
+[D415 multiservidor roadmap](D415-multiserver-roadmap.md), then D416
+community server installer. Validate isolation, authorization and
+supportability before deployment and keep the existing server working.

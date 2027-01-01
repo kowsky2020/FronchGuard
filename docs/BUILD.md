@@ -1,3 +1,12 @@
+## Public-source development preview
+
+These historical development recipes are retained for transparency.
+They require locally authorized external inputs; they have not
+established a clean source-only reproduction of the signed 0.9.4
+distribution. See [release status](RELEASE-STATUS.md) and
+[transparency](TRANSPARENCY.md). Do not run production deployment recipes
+or substitute signing pins to force builds.
+
 # Development build checks
 
 These commands are for a separate review copy on Windows with the appropriate

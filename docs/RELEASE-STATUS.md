@@ -20,3 +20,19 @@ Do not publish as the complete corresponding source for 0.9.4. Continue the
 upstream license and native integration work, clean development configuration,
 credential and data review, and source-only build validation. Keep the private
 original inventories and logs outside Git.
+
+## D414-A16 / A17 / A18
+
+Operator-reported private Ubuntu results:
+- A16: configure and native Linux i386 link exited 0.
+- A17: 305 source/dependency pins verified; compile-gate, compile-abi,
+  gate and abi exited 0. The intentional missing-interface startup
+  test exited 1, as expected. Actual candidate DSO ABI and synthetic
+  hook paths were exercised, not a real game or successful Auth startup.
+- A18 adds exactly the reviewed native candidate and C++ test sources
+  with documentation; it does not add dependencies, binaries or private
+  operational recipes.
+
+The production module remains unchanged. No clean source-only build,
+successful real-game authorization or new signed release is established
+by this commit. Public visibility and deployment are separate decisions.

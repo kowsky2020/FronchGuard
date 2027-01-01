@@ -42,3 +42,13 @@ Keep existing copyright notices and licensing terms.
 
 This is a practical source distribution boundary, not a legal opinion
 or a finding that all licensing questions have been resolved.
+
+## A16/A17 native integration candidate
+
+The replacement entry/bridge code and tests have been added in
+native-d39b/bridge-a16, retaining the project's own logic. The historical
+eight template-derived files and the 275 SDK files remain excluded.
+The project's GPL v3 choice applies to its own code, not to external
+SDK material. License review and reproducible corresponding-source
+verification are still outstanding. This integration is not a legal
+clearance to redistribute the withheld files or a new binary.

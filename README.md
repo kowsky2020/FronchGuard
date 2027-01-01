@@ -15,7 +15,7 @@ This project has not undergone an independent security audit.
 - `ubuntu/`: Central, player portal and related server tools.
 - `native-d39b/`: recovered FronchGuard authentication and native integration sources.
 
-The review tree contains 673 recovered project source and resource files.
+The review tree contains 673 recovered project source and resource files, plus eight A16/A17 native source and test files.
 Historical source variants are retained for transparency; they are not
 necessarily current production entrypoints. Concrete deployment values were
 replaced by examples in 117 files, followed by a second review pass over
@@ -37,3 +37,13 @@ Official website: https://play.fronchguard.net.ar/
 
 No Counter-Strike game assets, game client distribution, or private signing
 keys are intended to be included. The software is independent of Valve.
+
+## Native bridge A16/A17
+
+The original 673 recovered source/resource files are now accompanied by
+eight new native source/test files. See the
+[A16 bridge and A17 tests](native-d39b/bridge-a16/README.md).
+The operator's Linux i386 build and isolated ABI/hook tests passed.
+External SDK inputs remain excluded; no real-game validation,
+independent audit or production replacement is claimed.
+This remains a private source-review snapshot.

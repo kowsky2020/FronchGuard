@@ -32,3 +32,11 @@ Central/portal passed static syntax checks only; placeholder values do not
 constitute a runnable deployment configuration. Linux native build, authorized
 SDK setup and independent development configuration are separate work.
 MSI, bundle signing, and production deployment are outside this review.
+
+## A16 native bridge candidate and A17 tests
+
+Use the [new integration recipe](../native-d39b/bridge-a16/README.md)
+rather than the historical template integration for reviewing A16/A17.
+The build and test pass reported by the operator used the exact historical
+private SDK and Auth inputs. The sanitized repository alone has not been
+shown to reproduce the current production module or the 0.9.4 package.
